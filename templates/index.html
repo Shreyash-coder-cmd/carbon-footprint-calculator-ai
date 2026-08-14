@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Footprint Calculator AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌍 Carbon Footprint Tracker AI</h1>
+            <a href="/logout" class="logout-btn">Logout ({{ username }})</a>
+        </header>
+
+        <div class="grid">
+            <!-- Form Input -->
+            <div class="card">
+                <h3>Enter Monthly Usage</h3>
+                <form id="carbon-form">
+                    <label>⚡ Electricity (kWh/month):</label>
+                    <input type="number" id="elec" value="100" required>
+
+                    <label>🚗 Travel Distance (km/month):</label>
+                    <input type="number" id="travel" value="150" required>
+
+                    <label>⛽ Vehicle Fuel Type:</label>
+                    <select id="fuel">
+                        <option value="petrol">Petrol Car / Bike</option>
+                        <option value="diesel">Diesel Vehicle</option>
+                        <option value="electric">Electric Vehicle (EV)</option>
+                    </select>
+
+                    <label>🥗 Diet Type:</label>
+                    <select id="diet">
+                        <option value="veg">Vegetarian</option>
+                        <option value="nonveg">Non-Vegetarian</option>
+                        <option value="vegan">Vegan</option>
+                    </select>
+
+                    <label>🔥 LPG Cylinders Used:</label>
+                    <input type="number" id="lpg" value="1" step="0.5" required>
+
+                    <button type="submit" class="btn">Calculate Carbon Footprint</button>
+                </form>
+            </div>
+
+            <!-- Results & Chart -->
+            <div class="card result-card">
+                <h3>Your Carbon Summary</h3>
+                <div id="score-box" class="score-box">
+                    <span id="total-val">0</span>
+                    <small>kg CO₂ / month</small>
+                </div>
+                
+                <div class="chart-box">
+                    <canvas id="emissionChart"></canvas>
+                </div>
+
+                <div class="ai-box">
+                    <h4>🤖 AI Eco-Suggestions</h4>
+                    <div id="ai-output">Fill details and click Calculate to receive AI recommendations.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
